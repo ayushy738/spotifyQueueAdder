@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Ten4Queue",
+  "version": "1.0.0",
+  "description": "Queue Spotify tracks from WhatsApp Web messages sent by your chosen person.",
+  "permissions": [
+    "storage",
+    "identity",
+    "notifications",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.spotify.com/*",
+    "https://spotify.link/*",
+    "https://api.spotify.com/*",
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Ten4Queue",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["constants.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "commands": {
+    "toggle-auto-queue": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q"
+      },
+      "description": "Toggle automatic Spotify queueing"
+    }
+  }
+}

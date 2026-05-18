@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ten4Queue</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Spotify queue helper</p>
+          <h1>Ten4Queue</h1>
+        </div>
+        <div id="authPill" class="pill">Checking</div>
+      </header>
+
+      <section class="panel">
+        <button id="loginButton" class="primary">Connect Spotify</button>
+        <button id="logoutButton" class="ghost hidden">Disconnect</button>
+      </section>
+
+      <section class="panel">
+        <label class="switch-row">
+          <span>Auto queue</span>
+          <input id="autoQueue" type="checkbox">
+        </label>
+        <label class="switch-row">
+          <span>Save to playlist</span>
+          <input id="autoSaveToPlaylist" type="checkbox">
+        </label>
+        <label class="switch-row">
+          <span>Like songs</span>
+          <input id="autoLikeSongs" type="checkbox">
+        </label>
+      </section>
+
+      <section class="panel">
+        <label class="field">
+          <span>Girlfriend name filter</span>
+          <input id="girlfriendName" type="text" placeholder="Exact WhatsApp sender name">
+        </label>
+        <label class="field">
+          <span>Sender whitelist</span>
+          <input id="senderWhitelist" type="text" placeholder="Comma-separated names">
+        </label>
+        <label class="field">
+          <span>Playlist name</span>
+          <input id="playlistName" type="text" placeholder="Ten4Queue">
+        </label>
+        <label class="field">
+          <span>Cooldown seconds</span>
+          <input id="cooldownSeconds" type="number" min="0" max="86400" step="5">
+        </label>
+        <button id="saveSettings" class="secondary">Save settings</button>
+      </section>
+
+      <section class="panel">
+        <label class="field">
+          <span>Add Spotify link</span>
+          <input id="manualLink" type="text" placeholder="open.spotify.com/track/...">
+        </label>
+        <button id="manualAddButton" class="primary">Add to queue</button>
+        <button id="retryButton" class="ghost">Retry failed queue</button>
+      </section>
+
+      <section class="history-head">
+        <h2>History</h2>
+        <button id="clearHistory" class="text-button">Clear</button>
+      </section>
+      <section id="history" class="history"></section>
+      <p id="status" class="status"></p>
+    </main>
+
+    <script src="constants.js"></script>
+    <script src="storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
